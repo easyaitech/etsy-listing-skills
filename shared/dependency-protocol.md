@@ -2,7 +2,7 @@
 
 ## Stack 三层架构(layer 契约)
 
-每个 SKILL.md 的 frontmatter 必须带 `layer`,取值 ∈ `foundation | application | utility-input`(词汇定义见根目录 `CONTEXT.md`),由 [`scripts/validate-frontmatter.py`](../scripts/validate-frontmatter.py) 在 CI 强制。
+每个 SKILL.md 的 frontmatter 必须带 `layer`,取值 ∈ `foundation | application | utility-input`(词汇定义见根目录 `CONTEXT.md`),由 [`scripts/validate-frontmatter.py`](https://github.com/easyaitech/etsy-skills/blob/badf45b73295dab0bb02ca826db08c0953dc9bf8/scripts/validate-frontmatter.py) 在 CI 强制。
 
 ```text
 ┌──────────────────────────────────────────────────┐
