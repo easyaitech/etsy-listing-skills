@@ -1,6 +1,6 @@
 # Etsy 专业流程接入协议
 
-适用于 `etsy-product-definition`、`etsy-listing-images`、`etsy-listing-builder`。专业流程来自多轮验证的本地技能；源文件 SHA-256 见 [引入记录](etsy-skills-origin.json)。项目副本独立维护，不运行时读取个人目录、不自动同步本地更新。此协议仅适配 Hermes、店铺数据与交付，不重写技能中的方法和确认节点。
+适用于 `etsy-product-definition`、`etsy-listing-images`、`etsy-listing-builder`。专业流程来自多轮验证的本地技能；源文件 SHA-256 见 [引入记录](https://github.com/easyaitech/etsy-skills/blob/badf45b73295dab0bb02ca826db08c0953dc9bf8/shared/etsy-skills-origin.json)。项目副本独立维护，不运行时读取个人目录、不自动同步本地更新。此协议仅适配 Hermes、店铺数据与交付，不重写技能中的方法和确认节点。
 
 ## 任务范围与交接
 

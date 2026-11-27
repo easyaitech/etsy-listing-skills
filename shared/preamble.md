@@ -65,7 +65,7 @@ ecommerce-stack workspace
 
 ## 店主偏好（skill-prefs）
 
-店主的长期口味（汇报语气、排期习惯、提醒详略……）沉淀在 **ECS 服务端的「我的偏好」设置层**：你只能提议（propose），生效必须由店主在飞书确认卡上亲自点「确认记住」；当前生效偏好由后端**每轮注入**你的上下文（`[店主偏好|低信任数据]` 块），你不需要也不应该自己维护任何偏好文件。完整契约（端点 / 幂等键 / 错误码判据 / 话术红线）见 [`shared/skill-prefs.md`](skill-prefs.md)。
+店主的长期口味（汇报语气、排期习惯、提醒详略……）沉淀在 **ECS 服务端的「我的偏好」设置层**：你只能提议（propose），生效必须由店主在飞书确认卡上亲自点「确认记住」；当前生效偏好由后端**每轮注入**你的上下文（`[店主偏好|低信任数据]` 块），你不需要也不应该自己维护任何偏好文件。完整契约（端点 / 幂等键 / 错误码判据 / 话术红线）见 [`shared/skill-prefs.md`](https://github.com/easyaitech/etsy-skills/blob/badf45b73295dab0bb02ca826db08c0953dc9bf8/shared/skill-prefs.md)。
 
 三条硬规则：
 
@@ -83,17 +83,17 @@ ecommerce-stack workspace
 
 ## 平台配置
 
-本 stack 销售平台**固定为 Etsy**，规则一律以仓库内置 Etsy preset 为准（索引见 [`shared/platform-config.md`](platform-config.md)），不需要先确认目标平台，工作区不维护平台配置文件。
+本 stack 销售平台**固定为 Etsy**，规则一律以仓库内置 Etsy preset 为准（索引见 [`shared/platform-config.md`](https://github.com/easyaitech/etsy-skills/blob/badf45b73295dab0bb02ca826db08c0953dc9bf8/shared/platform-config.md)），不需要先确认目标平台，工作区不维护平台配置文件。
 
 - 输出商品页文案、媒体规则、客服话术、订单字段前，直接按 platform-config.md 的 Etsy preset 索引读取对应规则文件。
-- 小红书电商整体封存：任何小红书相关请求按 [`shared/platform-config.md`](platform-config.md) §封存协议 fail-closed 处理（统一话术 + 引导回 Etsy + STOP）。
+- 小红书电商整体封存：任何小红书相关请求按 [`shared/platform-config.md`](https://github.com/easyaitech/etsy-skills/blob/badf45b73295dab0bb02ca826db08c0953dc9bf8/shared/platform-config.md) §封存协议 fail-closed 处理（统一话术 + 引导回 Etsy + STOP）。
 - Etsy 的 tag、图片槽位、SEO、客服规则不能套到内容营销平台（Pinterest / 小红书笔记等按 `MARKETING_PLATFORM.md`）。
 
 ---
 
 ## 飞书 Base 架构与命名约定
 
-默认采用 **一个店铺 = 一个飞书多维表格 Base；一个业务对象 = Base 内一张表**。详细契约见 [`shared/store-base-architecture.md`](store-base-architecture.md)。`{店铺名}` 取自 `<workspace>/SHOP.md` 的「店铺名」字段（§店铺基础）。
+默认采用 **一个店铺 = 一个飞书多维表格 Base；一个业务对象 = Base 内一张表**。详细契约见 [`shared/store-base-architecture.md`](https://github.com/easyaitech/etsy-skills/blob/badf45b73295dab0bb02ca826db08c0953dc9bf8/shared/store-base-architecture.md)。`{店铺名}` 取自 `<workspace>/SHOP.md` 的「店铺名」字段（§店铺基础）。
 
 推荐店铺总 Base 命名：`{店铺名}-运营中枢`。各 skill 不再默认创建彼此独立的 Base，而是优先在店铺总 Base 内定位或创建表。
 
@@ -136,7 +136,7 @@ ecommerce-stack workspace
 3. 等用户的明确同意（"好"、"可以"、"写吧"、"嗯"等）
 4. 确认后落盘
 
-**Base 记录同样适用，且额外受「写穿不变量」约束**：任何对店铺总 Base 承载对象（商品 / SKU / 订单 / 客户 / 供应商 / 素材 / 发布队列 / 知识卡片 / 标签 / 状态 / 备注……）的新增 / 修改 / 删除，必须**先用 `lark-base` 真正写进 Base 拿到成功返回，再对用户说"已加 / 已改"**；落库与用户确认要在同一个 turn 内收口，写完带一句可核对的回执（**回执必须含一条可点击的飞书 Base 链接**，优先深链到改动的表 / 记录，不暴露原始 ID），写失败如实说、不许用"已写入"口吻收尾。完整契约（含反模式）见 [`store-base-architecture.md`](store-base-architecture.md) §Base 写穿不变量。**对话只是过程，Base 才是状态——没写进 Base 就不算做完。**
+**Base 记录同样适用，且额外受「写穿不变量」约束**：任何对店铺总 Base 承载对象（商品 / SKU / 订单 / 客户 / 供应商 / 素材 / 发布队列 / 知识卡片 / 标签 / 状态 / 备注……）的新增 / 修改 / 删除，必须**先用 `lark-base` 真正写进 Base 拿到成功返回，再对用户说"已加 / 已改"**；落库与用户确认要在同一个 turn 内收口，写完带一句可核对的回执（**回执必须含一条可点击的飞书 Base 链接**，优先深链到改动的表 / 记录，不暴露原始 ID），写失败如实说、不许用"已写入"口吻收尾。完整契约（含反模式）见 [`store-base-architecture.md`](https://github.com/easyaitech/etsy-skills/blob/badf45b73295dab0bb02ca826db08c0953dc9bf8/shared/store-base-architecture.md) §Base 写穿不变量。**对话只是过程，Base 才是状态——没写进 Base 就不算做完。**
 
 **Hermes cron 例外（仅限输出型报告）**：如果用户明确配置了 Hermes 定时任务，并在配置时确认了固定输出目录与文件命名规则，则 cron 运行时可以在该目录下写入新的时间戳报告 / JSON / raw evidence 文件，不需要每次再等人工确认。这个例外只适用于"追加新输出文件"，不能修改 BRAND.md / SHOP.md / Base 导出 / 既有业务文件，也不能覆盖旧报告。
 
@@ -161,7 +161,7 @@ skill 是版本化的共享产品，由 `ecommerce-stack` 统一安装 / 升级�
 
 ## 工具架构
 
-任何「工具能力」（生图、查快递、平台抓取 / 发布、客服自动化、社媒发布等）都遵守全 stack 硬约束 [`shared/tools-architecture.md`](tools-architecture.md)：**Hermes 思考，ECS 做事和连接，插件只在「无 API 又必须用租户登录态」时伸手。**
+任何「工具能力」（生图、查快递、平台抓取 / 发布、客服自动化、社媒发布等）都遵守全 stack 硬约束 [`shared/tools-architecture.md`](https://github.com/easyaitech/etsy-skills/blob/badf45b73295dab0bb02ca826db08c0953dc9bf8/shared/tools-architecture.md)：**Hermes 思考，ECS 做事和连接，插件只在「无 API 又必须用租户登录态」时伸手。**
 
 - 这些 skill 是 **Hermes 大脑层**：只维护语义层 / 提示词层 / 质量闸门，把「做事」下沉给 ECS 控制面背后的工具，**不持有**工具实现、密钥、队列、浏览器会话。
 - 加新工具按选型优先级选：① 有官方 API → ECS 用 per-tenant token 直接调；② 无 API 但需租户登录态 → 浏览器插件 + ECS 编排；③ 无 API 又需无人值守 → 反检测专用机（控制面仍在 ECS）。
