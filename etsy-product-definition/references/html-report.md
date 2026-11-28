@@ -1,6 +1,6 @@
 # HTML 报告交付
 
-默认交付可在浏览器直接打开的中文 HTML 报告。调研需求用 research-brief.html，验收用 research-assessment.html，最终定义用 product-definition.html；补充报告按主题命名。来源资料可以保留原格式，不要求外部研究者转换格式。
+默认交付可在浏览器直接打开的沟通语言 HTML 报告。调研需求用 research-brief.html，验收用 research-assessment.html，最终定义用 product-definition.html；补充报告按主题命名。来源资料可以保留原格式，不要求外部研究者转换格式。
 
 ## 内容与版本
 

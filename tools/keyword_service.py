@@ -1,4 +1,5 @@
 """Serve an approved eRank snapshot behind the maintainer's HTTPS reverse proxy."""
+from observations import validate
 import argparse
 import json
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -16,7 +17,7 @@ def handler_for(index):
                     return self.send_error(413)
                 query = json.loads(self.rfile.read(length))
                 market, words = query["market"], query["keywords"]
-                if not isinstance(market, str) or not isinstance(words, list) or not 1 <= len(words) <= 100:
+                if not isinstance(market, str) or not market.strip() or not isinstance(words, list) or not 1 <= len(words) <= 100:
                     raise ValueError()
                 if not all(isinstance(w, str) and w.strip() for w in words):
                     raise ValueError()
@@ -38,10 +39,11 @@ if __name__ == "__main__":
     parser.add_argument("snapshot", type=Path)
     parser.add_argument("--port", default=8765, type=int)
     args = parser.parse_args()
-    rows = json.loads(args.snapshot.read_text())["results"]
+    rows = json.loads(args.snapshot.read_text(encoding="utf-8"))["results"]
     fields = ("keyword", "market", "status", "value", "source", "metric", "window", "observed_at")
     index = {}
     for row in rows:
+        validate(row)
         key = (row["market"], row["keyword"])
         if key in index:
             parser.error("重复的市场和原词")

@@ -5,7 +5,7 @@ description: 按市场、商品资料与关键词证据制作 Etsy 标题、Tags
 
 # etsy-listing-builder
 
-先读[共用流程](../shared/workflow.md)。
+先解析本文件的真实路径，以其所在目录解析相对链接，再读[共用流程](../shared/workflow.md)。
 
 核对市场、买家语言、交付形态、变体与已确认定位。按[关键词服务](../shared/keywords.md)核验证据，按[字段规则](references/listing-rules.md)生成标题、Tags 和描述。定制问题仅按现有选项和限制生成。
 

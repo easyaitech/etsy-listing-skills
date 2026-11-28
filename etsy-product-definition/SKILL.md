@@ -5,7 +5,7 @@ description: 为 Etsy 商品确认定位、人群、卖点、调研和按需定�
 
 # etsy-product-definition
 
-先读[共用流程](../shared/workflow.md)。
+先解析本文件的真实路径，以其所在目录解析相对链接，再读[共用流程](../shared/workflow.md)。
 
 先核实买家实际收到什么、购买动机和已确认经营边界。调研可跳过或按范围执行；关键词按[统一服务](../shared/keywords.md)，竞品和价格分别参考[研究方法](references/research.md)和[定价](references/pricing.md)。委托调研使用[任务书](references/research-brief.md)。呈现可选方向的依据、主次卖点及其对标题和首图的影响。等待卖家确认，再按[交接说明](references/handoff.md)传递给下游。按[报告格式](references/html-report.md)交付可离线阅读的定位报告。
 ## 做出定位取舍
