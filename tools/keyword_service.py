@@ -1,4 +1,4 @@
-"""Serve an approved eRank snapshot behind the maintainer's HTTPS reverse proxy."""
+"""Serve an eRank snapshot behind the maintainer's HTTPS reverse proxy."""
 from observations import validate
 import argparse
 import json

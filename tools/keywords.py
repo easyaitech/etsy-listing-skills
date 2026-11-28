@@ -1,4 +1,4 @@
-"""Fetch keyword observations from the maintainer's authorized HTTPS service."""
+"""Fetch keyword observations from the maintainer's HTTPS service."""
 from http.client import HTTPException
 from observations import validate
 import argparse
