@@ -19,6 +19,9 @@ def main():
     parser.add_argument("market")
     parser.add_argument("keywords", nargs="+")
     args = parser.parse_args()
+    if not args.market.strip() or any(not word.strip() for word in args.keywords):
+        parser.error("目标市场与关键词不能为空")
+    args.keywords = list(dict.fromkeys(args.keywords))
     if len(args.keywords) > 100:
         parser.error("每批最多 100 个词")
     url = os.getenv("ETSY_KEYWORD_SERVICE_URL", "").strip()
