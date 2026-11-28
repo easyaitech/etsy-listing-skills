@@ -13,6 +13,4 @@
 
 ## 关键词服务
 
-部署符合 [查询契约](shared/keywords.md) 的服务并设置 ETSY_KEYWORD_SERVICE_URL。此版本尚无预配置的生产端点；无服务时可先交付待验证候选。未获得复用许可的示例图片不得作为卖家素材分发或用于上架。
-
-维护方可将结果导出为查询契约中的 results JSON，在服务主机运行 `python3 tools/keyword_service.py snapshot.json`。它在本机 8765 端口提供 POST /keywords，通过自己的 HTTPS 反向代理对外提供服务并公布完整端点。更新快照后重启载入。由维护方指定服务地址。
+默认查询 https://yanggedianzhang.com/trend-radar/keywords ，契约见 [查询说明](shared/keywords.md)。已有搜索量会直接返回；没有的会去补查，命令会多等一会儿。改地址时设置 ETSY_KEYWORD_SERVICE_URL。无服务时可先交付待验证候选。未获得复用许可的示例图片不得作为卖家素材分发或用于上架。

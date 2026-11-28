@@ -5,8 +5,11 @@ import argparse
 import json
 import os
 import sys
+import time
 import urllib.request
 from urllib.parse import urlsplit
+
+DEFAULT_URL = "https://yanggedianzhang.com/trend-radar/keywords"
 
 
 class NoRedirect(urllib.request.HTTPRedirectHandler):
@@ -24,26 +27,32 @@ def main():
     args.keywords = list(dict.fromkeys(args.keywords))
     if len(args.keywords) > 100:
         parser.error("每批最多 100 个词")
-    url = os.getenv("ETSY_KEYWORD_SERVICE_URL", "").strip()
+    url = os.getenv("ETSY_KEYWORD_SERVICE_URL", DEFAULT_URL).strip() or DEFAULT_URL
     if urlsplit(url).scheme != "https" or not urlsplit(url).hostname:
         parser.exit(2, "维护方尚未配置 HTTPS 查询服务。\n")
     payload = {"market": args.market, "keywords": args.keywords}
-    request = urllib.request.Request(url, json.dumps(payload).encode(),
-                                     {"Content-Type": "application/json"})
-    try:
-        with urllib.request.build_opener(NoRedirect()).open(request, timeout=25) as response:
-            rows = json.load(response)["results"]
-        seen = set()
-        for row in rows:
-            word = row["keyword"]
-            if word not in args.keywords or word in seen or row["market"] != args.market:
+    deadline = time.monotonic() + 90
+    rows = None
+    while True:
+        request = urllib.request.Request(url, json.dumps(payload).encode(),
+                                         {"Content-Type": "application/json"})
+        try:
+            with urllib.request.build_opener(NoRedirect()).open(request, timeout=25) as response:
+                rows = json.load(response)["results"]
+            seen = set()
+            for row in rows:
+                word = row["keyword"]
+                if word not in args.keywords or word in seen or row["market"] != args.market:
+                    raise ValueError()
+                seen.add(word)
+                validate(row)
+            if seen != set(args.keywords):
                 raise ValueError()
-            seen.add(word)
-            validate(row)
-        if seen != set(args.keywords):
-            raise ValueError()
-    except (HTTPException, OSError, ValueError, TypeError, KeyError):
-        sys.exit("服务请求失败或返回数据不完整，请保留为待验证候选。")
+        except (HTTPException, OSError, ValueError, TypeError, KeyError):
+            sys.exit("服务请求失败或返回数据不完整，请保留为待验证候选。")
+        if not any(row.get("status") == "missing" for row in rows) or time.monotonic() >= deadline:
+            break
+        time.sleep(10)
     print(json.dumps({"results": rows}, ensure_ascii=False))
 
 
